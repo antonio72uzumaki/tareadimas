@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Escolar Digital</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f7fb;
+            color:#333;
+        }
+
+        header{
+            background:linear-gradient(135deg,#1e3c72,#2a5298);
+            color:white;
+            padding:30px;
+            text-align:center;
+        }
+
+        header h1{
+            font-size:40px;
+        }
+
+        nav{
+            background:#16325c;
+            padding:15px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:0 15px;
+            font-weight:bold;
+        }
+
+        .banner{
+            background:url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop') center/cover;
+            height:320px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+
+        .banner h2{
+            background:rgba(0,0,0,0.6);
+            padding:20px;
+            border-radius:10px;
+            font-size:35px;
+        }
+
+        .contenedor{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:40px 0;
+        }
+
+        .titulo{
+            text-align:center;
+            color:#1e3c72;
+            margin-bottom:30px;
+            font-size:32px;
+        }
+
+        .buscador{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom:50px;
+        }
+
+        .buscador input{
+            width:70%;
+            padding:15px;
+            border:2px solid #1e3c72;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        .buscador button{
+            padding:15px 25px;
+            background:#1e3c72;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            margin-left:10px;
+        }
+
+        .buscador button:hover{
+            background:#2a5298;
+        }
+
+        #resultado{
+            margin-top:30px;
+            padding:20px;
+            background:#eef3ff;
+            border-radius:10px;
+            min-height:100px;
+        }
+
+        .libros{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:20px;
+        }
+
+        .card-content h3{
+            color:#1e3c72;
+            margin-bottom:10px;
+        }
+
+        footer{
+            background:#16325c;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+
+        @media(max-width:768px){
+
+            .buscador input{
+                width:100%;
+                margin-bottom:15px;
+            }
+
+            .buscador button{
+                width:100%;
+                margin-left:0;
+            }
+
+            .banner h2{
+                font-size:28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Biblioteca Escolar Digital</h1>
+    <p>Investiga y aprende como en Wikipedia</p>
+</header>
+
+<nav>
+    <a href="#">Inicio</a>
+    <a href="#">Libros</a>
+    <a href="#">Investigación</a>
+    <a href="#">Contacto</a>
+</nav>
+
+<section class="banner">
+    <h2>Tu Enciclopedia Escolar Digital</h2>
+</section>
+
+<section class="contenedor">
+
+    <h2 class="titulo">Buscador de Información</h2>
+
+    <div class="buscador">
+
+        <input type="text" id="busqueda" placeholder="Buscar tema... Ejemplo: Sistema Solar">
+
+        <button onclick="buscarInfo()">Buscar</button>
+
+        <div id="resultado">
+            Aquí aparecerá la información.
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contenedor">
+
+    <h2 class="titulo">Libros Destacados</h2>
+
+    <div class="libros">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=1000&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Matemáticas</h3>
+                <p>Aprende álgebra, geometría y operaciones básicas.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1000&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Historia</h3>
+                <p>Conoce las civilizaciones y eventos importantes.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1000&auto=format&fit=crop">
+            <div class="card-content">
+                <h3>Ciencias</h3>
+                <p>Descubre el universo, animales y el cuerpo humano.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Biblioteca Escolar Digital</p>
+</footer>
+
+<script>
+
+async function buscarInfo(){
+
+    const tema = document.getElementById("busqueda").value;
+
+    const resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = "Buscando información...";
+
+    try{
+
+        const respuesta = await fetch(
+            `https://es.wikipedia.org/api/rest_v1/page/summary/${tema}`
+        );
+
+        const datos = await respuesta.json();
+
+        if(datos.extract){
+
+            resultado.innerHTML = `
+                <h2>${datos.title}</h2>
+                <br>
+                <p>${datos.extract}</p>
+            `;
+
+        }else{
+
+            resultado.innerHTML = "No se encontró información.";
+
+        }
+
+    }catch(error){
+
+        resultado.innerHTML = "Error al buscar información.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
